@@ -1,0 +1,634 @@
+@import "tailwindcss";
+
+:root {
+  --font-poppins: "Manrope", sans-serif;
+  --font-raleway: "Raleway", sans-serif;
+}
+
+@font-face {
+  font-family: "Excon";
+  src: url("/fonts/WHAJCIXXU77AIAKKE25O64UOKO42ULKP.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Excon";
+  src: url("/fonts/6SKIM7MFNDCQT6WO2N4KWOESBLYOY2XU.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Excon";
+  src: url("/fonts/X2THLDOFEBLY3EKHLTXTZUTM5NBVJJHA.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Excon";
+  src: url("/fonts/AIIHF6VP5NXQLXGRHLAA7UNZ4UCMUEE7.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@theme {
+  /* --color-primary: #20AD82; */
+  --color-primary: #28797c;
+  /* --color-secondary: #0C1E20; */
+  --color-secondary: #f8eddb;
+  /* --color-tertiary: #111214; */
+  --color-tertiary: #e2cdb0;
+  --color-dark: #131313;
+  /* --color-assistant: #0C1E20; */
+  --color-assistant: #747673;
+  --color-brdr: #ffffff1a;
+  --color-font-clr: #ddd;
+  --color-theme: #e4e4dd;
+  --font-primary: "Raleway", sans-serif;
+  --font-secondary: "Manrope", sans-serif;
+  --animate-angle-rotate: angle-rotate 4s linear infinite;
+
+  @keyframes angle-rotate {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+      /* --border-angle: 360deg; */
+    }
+  }
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Swiper layout refinements */
+.swiper-feedback-main .swiper {
+  transition: height 0.6s ease-in-out;
+}
+
+.swiper-slide {
+  height: auto !important;
+}
+
+.swiper-single-project .swiper-button-prev,
+.swiper-single-project .swiper-button-next {
+  display: none;
+}
+
+.swiper-single-project .swiper .swiper-pagination {
+  position: relative;
+  inset: 0;
+  margin-top: 30px;
+  margin-bottom: 50px !important;
+}
+
+.swiper-single-project .swiper .swiper-pagination .swiper-pagination-bullet {
+  width: 15px;
+  height: 15px;
+  border: 3px solid white;
+  opacity: 1;
+  display: inline-block;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.swiper-single-project .swiper .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background-color: #666;
+  border-color: #666;
+}
+
+/* performance hints for service image transitions */
+.service-image {
+  will-change: clip-path, transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* @import "tailwindcss";
+
+:root {
+  --font-poppins: "Poppins", sans-serif;
+}
+
+@font-face {
+  font-family: "Excon";
+  src: url("/fonts/WHAJCIXXU77AIAKKE25O64UOKO42ULKP.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Excon";
+  src: url("/fonts/6SKIM7MFNDCQT6WO2N4KWOESBLYOY2XU.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Excon";
+  src: url("/fonts/X2THLDOFEBLY3EKHLTXTZUTM5NBVJJHA.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Excon";
+  src: url("/fonts/AIIHF6VP5NXQLXGRHLAA7UNZ4UCMUEE7.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+} */
+
+/* @theme {
+  --color-primary: #28797c;
+  --color-secondary: #f9eedc;
+  --color-tertiary: #e2cdb0;
+  --color-dark: #131313;
+  --color-assistant: #737572;
+  --color-brdr: #ffffff1a;
+  --color-font-clr: #ddd;
+  --color-theme: #e4e4dd;
+  --font-primary: "Excon", sans-serif;
+  --font-secondary: "Poppins", sans-serif
+} */
+
+
+/* Shared line-style pagination tokens */
+.feedback2-dynamic-pagination,
+.relationship-trust-pagination,
+.dynamic-pagination,
+.swiper-feedback-main .custom-pagination,
+.custom-pagination {
+  --pagination-line-width: 17px;
+  --pagination-line-height: 2px;
+  --pagination-line-radius: 2px;
+  --pagination-line-margin: 0 6px;
+  --pagination-line-bg: rgba(255, 255, 255, 0.18);
+  --pagination-line-opacity: 0.5;
+  --pagination-line-active-bg: #ffffff;
+  --pagination-line-active-opacity: 1;
+  --pagination-line-transform: none;
+  --pagination-line-active-transform: none;
+  --pagination-line-hover-bg: rgba(255, 255, 255, 0.95);
+}
+
+/* Base line-style bullet visuals */
+:is(.feedback2-dynamic-pagination, .relationship-trust-pagination, .dynamic-pagination, .swiper-feedback-main .custom-pagination, .custom-pagination) .swiper-pagination-bullet {
+  width: var(--pagination-line-width);
+  height: var(--pagination-line-height);
+  border-radius: var(--pagination-line-radius);
+  background: var(--pagination-line-bg);
+  opacity: var(--pagination-line-opacity);
+  margin: var(--pagination-line-margin);
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out, width 0.22s ease, background 0.18s ease, opacity 0.18s ease;
+  border: none;
+  padding: 0;
+  transform: var(--pagination-line-transform);
+  display: inline-block;
+}
+
+
+:is(.feedback2-dynamic-pagination, .relationship-trust-pagination, .dynamic-pagination, .swiper-feedback-main .custom-pagination, .custom-pagination) .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background: var(--pagination-line-active-bg);
+  opacity: var(--pagination-line-active-opacity);
+  transform: var(--pagination-line-active-transform);
+}
+
+@media all and (max-width:600px) {
+  :is(.feedback2-dynamic-pagination, .relationship-trust-pagination, .dynamic-pagination, .swiper-feedback-main .custom-pagination, .custom-pagination) .swiper-pagination-bullet {
+    width: 14px;
+
+  }
+}
+
+:is(.feedback2-dynamic-pagination, .relationship-trust-pagination, .dynamic-pagination, .swiper-feedback-main .custom-pagination, .custom-pagination) .swiper-pagination-bullet:hover,
+:is(.feedback2-dynamic-pagination, .relationship-trust-pagination, .dynamic-pagination, .swiper-feedback-main .custom-pagination, .custom-pagination) .swiper-pagination-bullet:focus {
+  background: var(--pagination-line-hover-bg);
+  opacity: 1;
+  outline: none;
+}
+
+/* Enhanced Feedback2 dynamic pagination styles */
+.feedback2-dynamic-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-top: 0;
+  width: 100%;
+  min-width: 180px;
+  --pagination-line-margin: 0 4px;
+  --pagination-line-opacity: 0.4;
+  --pagination-line-transform: scale(0.85);
+  --pagination-line-active-transform: scale(1.2);
+}
+
+.feedback2-dynamic-pagination .swiper-pagination-dynamic {
+  display: flex;
+  overflow: visible;
+  justify-content: center;
+  width: auto;
+  position: static;
+  left: auto;
+  transform: none;
+}
+
+/* Relationship Trust pagination (legacy dynamic window) */
+.relationship-trust-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-top: 0;
+  width: 100%;
+  min-width: 180px;
+  --pagination-line-margin: 0 4px;
+  --pagination-line-opacity: 0.4;
+  --pagination-line-transform: scale(0.85);
+  --pagination-line-active-transform: scale(1.2);
+}
+
+.relationship-trust-pagination .swiper-pagination-dynamic {
+  display: flex;
+  overflow: hidden;
+  justify-content: center;
+  width: 100%;
+  max-width: 200px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Hide bullets that shouldn't be visible in dynamic mode */
+.relationship-trust-pagination .swiper-pagination-bullet:not(.swiper-pagination-bullet-active-main) {
+  display: none;
+}
+
+.relationship-trust-pagination .swiper-pagination-bullet-active-main {
+  display: block;
+}
+
+/* Custom pagination (dynamic bullet controls) */
+.custom-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
+  --pagination-line-margin: 0;
+  --pagination-line-opacity: 0.6;
+}
+
+.swiper-feedback-main .custom-pagination {
+  --pagination-line-transform: scale(0.66);
+  --pagination-line-active-transform: scale(1);
+  --pagination-line-opacity: 0.7;
+}
+
+.custom-pagination .pagination-window {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: content-box;
+}
+
+/* Bullet visuals for RelationshipTrust dynamic pagination */
+.custom-pagination .bullet {
+  width: var(--pagination-line-width);
+  height: var(--pagination-line-height);
+  border-radius: var(--pagination-line-radius);
+  background: var(--pagination-line-bg);
+  border: none;
+  transition: transform 220ms ease, width 220ms ease, background 180ms ease, opacity 180ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  opacity: var(--pagination-line-opacity);
+  position: relative;
+  transform: var(--pagination-line-transform);
+}
+
+.custom-pagination .bullet.active {
+  background: var(--pagination-line-active-bg);
+  opacity: var(--pagination-line-active-opacity);
+  transform: var(--pagination-line-active-transform);
+}
+
+.custom-pagination .bullet:hover,
+.custom-pagination .bullet:focus {
+  outline: none;
+  background: var(--pagination-line-hover-bg);
+  opacity: 1;
+}
+
+/* Accessibility helper */
+.sr-only {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  margin: -1px;
+}
+
+/* Dynamic pagination helper class (keeps custom dots scoped) */
+.dynamic-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  --pagination-line-margin: 0 6px;
+  --pagination-line-opacity: 0.5;
+  --pagination-line-active-transform: scale(1.2);
+}
+
+/* Keep LatestAwesomeDesigns / LatestAndGreatestPost dots centred */
+.swiper-feedback-main .custom-paginations,
+.swiper-feedback-main .custom-paginations .swiper-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Circular dot pagination for LatestAwesomeDesigns / LatestAndGreatestPost */
+.swiper-feedback-main .custom-paginations .swiper-pagination-bullet {
+  display: inline-block;
+  width: 17px;
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.32);
+  opacity: 0.6;
+  margin: 0 6px;
+  transition: all 0.18s ease;
+  border: none;
+  padding: 0;
+}
+
+.swiper-feedback-main .custom-paginations .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background: #ffffff;
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Primary colour variant for feedback2 pagination */
+.swiper-feedback-main.swiper-dots-primary .feedback2-dynamic-pagination {
+  --pagination-line-bg: #28797c;
+  --pagination-line-opacity: 0.5;
+  --pagination-line-active-bg: #28797c;
+}
+
+.h1-banner {
+  width: 100%;
+}
+
+.h1-banner h1 {
+  font-size: 135px;
+  text-align: center;
+  line-height: normal;
+}
+
+.h1-banner .marketing {
+  font-size: 142px;
+  text-align: center;
+  line-height: 120px;
+  text-transform: uppercase;
+}
+
+.h1-banner p.text-assistant {
+  font-size: 70px;
+  margin-top: -32px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.para-banner {
+  width: 30%;
+  margin-left: 32%;
+}
+
+@media all and (max-width:1600px) {
+  .h1-banner {
+    width: 100%;
+  }
+
+  .h1-banner h1 {
+    font-size: 60px;
+    line-height: 50px;
+    padding-right: 100px;
+  }
+
+  .h1-banner .marketing {
+    font-size: 78px;
+    text-align: center;
+    line-height: normal;
+    padding-right: 150px;
+  }
+
+  .h1-banner p.text-assistant {
+    font-size: 40px;
+    margin-top: -32px;
+    padding-right: 150px;
+  }
+
+  .para-banner {
+    width: 100%;
+  }
+
+  .para-banner p {
+    max-width: 300px;
+    font-size: 24px;
+  }
+
+
+}
+
+@media all and (max-width:991px) {
+
+  .para-banner,
+  .h1-banner {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .h1-banner h1 {
+    text-align: left;
+  }
+
+  .h1-banner .brs-h1 {
+    display: none;
+  }
+}
+
+/* Rotating gradient border (safe, CSS-only) */
+@property --rb-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.rb {
+  --rb-angle: 0deg;
+  /* Set the inner fill (adjust to your theme) */
+  --rb-bg: #0f172a;
+  /* slate-900; set to white if you want white center */
+  position: relative;
+  border-radius: 12px;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(var(--rb-bg), var(--rb-bg)) padding-box,
+    conic-gradient(from var(--rb-angle),
+      #60a5fa,
+      #34d399,
+      #f59e0b,
+      #e879f9,
+      #22d3ee,
+      #60a5fa) border-box;
+  animation: rb-spin 4s linear infinite;
+}
+
+/* Animate the conic gradient's angle (no transform wobble) */
+@property --rb-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rb-spin {
+  to {
+    --rb-angle: 360deg;
+  }
+}
+
+/* Rotating conic border with rounded corners */
+.spin-border {
+  --rb-angle: 0deg;
+  --rb-size: 2px;
+  /* border thickness */
+  --rb-fill: var(--color-primary, #28797c);
+  --rb-arc: 70deg;
+  /* inner fill color */
+  position: relative;
+  border: var(--rb-size) solid transparent;
+  border-radius: 8px;
+  /* match your box radius */
+  background:
+    linear-gradient(var(--rb-fill), var(--rb-fill)) padding-box,
+    conic-gradient(from var(--rb-angle),
+      #fff 0 20deg,
+      transparent 120deg 360deg) border-box;
+  animation: rb-spin 4s linear infinite;
+}
+
+/* Optional inner “ring” animation (like the CodePen center effect) */
+.spin-border.spin-ring::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--rb-size) + 3px);
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    repeating-conic-gradient(from calc(var(--rb-angle) * -1),
+      transparent 0 12deg,
+      transparent 12deg 24deg);
+  /* punch a hole to look like a ring */
+  -webkit-mask: radial-gradient(circle at center, transparent 62%, #000 63%);
+  mask: radial-gradient(circle at center, transparent 62%, #000 63%);
+  animation: rb-spin 6s linear infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .spin-border,
+  .spin-border.spin-ring::before {
+    animation: none;
+  }
+}
+
+/* In your file, e.g., App.css */
+.half-dotted-border {
+  position: relative;
+  border-radius: 50%;
+  --border-color: #3b82f6;
+  /* Default color */
+  --border-width: 8px;
+  /* Default width */
+  background-clip: content-box;
+}
+
+.half-dotted-border::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+
+  /* Creates the alternating color/transparent halves */
+  background: conic-gradient(var(--border-color) 0deg,
+      var(--border-color) 180deg,
+      transparent 180deg,
+      transparent 360deg);
+
+  /* Creates the dotted pattern by masking the background */
+  -webkit-mask: radial-gradient(farthest-side at center, transparent calc(100% - var(--border-width) - 1px), #000 0);
+  mask: radial-gradient(farthest-side at center, transparent calc(100% - var(--border-width) - 1px), #000 0);
+
+  /* Rotates the colored half to the top */
+  transform: rotate(-90deg);
+}
+
+.line-animated {
+  animation: moveDots 0.8s linear infinite;
+}
+
+@keyframes moveDots {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 11px 0;
+    /* must match background-size width */
+  }
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+  /* outline color */
+  position: relative;
+  display: inline-block;
+}
+
+.outline-text.filled {
+  color: #ffffff;
+  /* fill color */
+  -webkit-text-stroke: 0px transparent;
+  transition: color 0.4s ease, -webkit-text-stroke 0.4s ease;
+}
